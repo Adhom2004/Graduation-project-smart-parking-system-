@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "author": "Youssef Goher",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": -64.7,
+      "left": -476.4,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -113.7,
+      "left": -272.9,
+      "attrs": { "distance": "400" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic2",
+      "top": -113.7,
+      "left": -61.7,
+      "attrs": { "distance": "400" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic3",
+      "top": 39.9,
+      "left": -263.3,
+      "attrs": { "distance": "400" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 209.2, "left": -144, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo2", "top": 334, "left": -144, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "top": 172.8,
+      "left": -86.4,
+      "attrs": { "text": "EntryServo" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text2",
+      "top": 307.2,
+      "left": -86.4,
+      "attrs": { "text": "ExitServo" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "ultrasonic1:VCC", "ultrasonic3:VCC", "red", [ "h-96", "v153.6", "h105.6" ] ],
+    [ "ultrasonic1:GND", "ultrasonic3:GND", "black", [ "v9.6", "h94.8", "v144" ] ],
+    [ "ultrasonic1:TRIG", "ultrasonic2:TRIG", "green", [ "v28.8", "h201.2" ] ],
+    [ "ultrasonic3:TRIG", "ultrasonic1:TRIG", "green", [ "v19.2", "h-96.4", "v-144", "h86.4" ] ],
+    [ "esp:VIN", "ultrasonic1:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.2", "ultrasonic1:GND", "black", [ "h201.6", "v0.1" ] ],
+    [
+      "esp:D18",
+      "ultrasonic1:ECHO",
+      "#8f4814",
+      [ "h-76.5", "v451.2", "h240", "v-489.6", "h125.6" ]
+    ],
+    [
+      "esp:D19",
+      "ultrasonic2:ECHO",
+      "orange",
+      [ "h-66.9", "v432.1", "h220.8", "v-470.4", "h346.4" ]
+    ],
+    [
+      "esp:D21",
+      "ultrasonic3:ECHO",
+      "gold",
+      [ "h-57.3", "v413.2", "h201.6", "v-326.4", "h154.4" ]
+    ],
+    [ "ultrasonic2:GND", "ultrasonic3:GND", "black", [ "v182.4", "h-193.2" ] ],
+    [ "ultrasonic2:VCC", "ultrasonic1:VCC", "red", [ "v19.2", "h-211.2" ] ],
+    [ "servo1:GND", "ultrasonic3:GND", "black", [ "h0" ] ],
+    [ "servo1:V+", "ultrasonic3:VCC", "red", [ "h0" ] ],
+    [ "servo2:GND", "ultrasonic3:GND", "black", [ "h0" ] ],
+    [ "servo2:V+", "ultrasonic3:VCC", "red", [ "h0" ] ],
+    [ "servo1:PWM", "esp:D22", "violet", [ "h-192", "v201.8", "h-182.4", "v-374.4" ] ],
+    [ "servo2:PWM", "esp:D23", "gray", [ "h-201.6", "v67.4", "h-163.2", "v-355.2", "h38.4" ] ],
+    [
+      "esp:D5",
+      "ultrasonic1:TRIG",
+      "green",
+      [ "h-86.1", "v470.4", "h278.4", "v-508.8", "h86.4" ]
+    ]
+  ],
+  "serialMonitor": { "display": "terminal", "newline": "lf" },
+  "dependencies": {}
+}

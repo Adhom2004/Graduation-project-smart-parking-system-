@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "author": "Youssef Goher",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": -64.7,
+      "left": -476.4,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -113.7,
+      "left": -272.9,
+      "attrs": { "distance": "400" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic2",
+      "top": -113.7,
+      "left": -61.7,
+      "attrs": { "distance": "400" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic3",
+      "top": 39.9,
+      "left": -263.3,
+      "attrs": { "distance": "400" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic4",
+      "top": 39.9,
+      "left": -52.1,
+      "attrs": { "distance": "400" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic5",
+      "top": 183.9,
+      "left": -263.3,
+      "attrs": { "distance": "400" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic6",
+      "top": 183.9,
+      "left": -52.1,
+      "attrs": { "distance": "400" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic7",
+      "top": 337.5,
+      "left": -263.3,
+      "attrs": { "distance": "400" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic8",
+      "top": 337.5,
+      "left": -52.1,
+      "attrs": { "distance": "400" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": -146, "left": 201.6, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo2", "top": -146, "left": 441.6, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo3", "top": 26.8, "left": 201.6, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo4", "top": 26.8, "left": 441.6, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo5", "top": 170.8, "left": 201.6, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo6", "top": 324.4, "left": 201.6, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo7", "top": 170.8, "left": 441.6, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo8", "top": 324.4, "left": 441.6, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "ultrasonic1:VCC", "ultrasonic3:VCC", "red", [ "h-96", "v153.6", "h105.6" ] ],
+    [ "ultrasonic5:VCC", "ultrasonic3:VCC", "red", [ "h-105.6", "v-144", "h105.6" ] ],
+    [ "ultrasonic5:VCC", "ultrasonic7:VCC", "red", [ "h-105.6", "v153.6" ] ],
+    [ "ultrasonic2:VCC", "ultrasonic8:VCC", "red", [ "v9.6", "h-76.8", "v441.6" ] ],
+    [ "ultrasonic4:VCC", "ultrasonic2:VCC", "red", [ "v0", "h-86.4", "v-144", "h76.8" ] ],
+    [ "ultrasonic6:VCC", "ultrasonic2:VCC", "red", [ "v0", "h-86.4", "v-288", "h67.2" ] ],
+    [ "ultrasonic4:GND", "ultrasonic2:GND", "black", [ "v0", "h94.8", "v-163.2" ] ],
+    [ "ultrasonic6:GND", "ultrasonic2:GND", "black", [ "v0", "h94.8", "v-297.6" ] ],
+    [ "ultrasonic8:GND", "ultrasonic2:GND", "black", [ "v0", "h94.8", "v-451.2" ] ],
+    [ "ultrasonic1:GND", "ultrasonic3:GND", "black", [ "v9.6", "h94.8", "v144" ] ],
+    [ "ultrasonic5:GND", "ultrasonic1:GND", "black", [ "h85.2", "v-288", "h-94.8" ] ],
+    [ "ultrasonic7:GND", "ultrasonic1:GND", "black", [ "h85.2", "v-441.6", "h-94.8" ] ],
+    [ "ultrasonic4:TRIG", "ultrasonic3:TRIG", "green", [ "v19.2", "h-211.6" ] ],
+    [ "ultrasonic6:TRIG", "ultrasonic5:TRIG", "green", [ "v19.2", "h-0.4" ] ],
+    [ "ultrasonic8:TRIG", "ultrasonic7:TRIG", "green", [ "v86.4", "h-211.2" ] ],
+    [ "ultrasonic1:TRIG", "ultrasonic2:TRIG", "green", [ "v28.8", "h201.2" ] ],
+    [ "ultrasonic3:TRIG", "ultrasonic1:TRIG", "green", [ "v19.2", "h-96.4", "v-144", "h86.4" ] ],
+    [ "ultrasonic5:TRIG", "ultrasonic3:TRIG", "green", [ "v19.2", "h-96.4", "v-144", "h96.4" ] ],
+    [ "ultrasonic7:TRIG", "ultrasonic5:TRIG", "green", [ "v86.4", "h-96.4", "v-220.8", "h96.4" ] ],
+    [ "esp:VIN", "ultrasonic1:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.2", "ultrasonic1:GND", "black", [ "h201.6", "v0.1" ] ],
+    [ "esp:D5", "ultrasonic7:TRIG", "green", [ "h-86.1", "v470.4", "h374.8" ] ],
+    [
+      "esp:D18",
+      "ultrasonic1:ECHO",
+      "#8f4814",
+      [ "h-76.5", "v451.2", "h240", "v-489.6", "h125.6" ]
+    ],
+    [
+      "esp:D19",
+      "ultrasonic2:ECHO",
+      "orange",
+      [ "h-66.9", "v432.1", "h220.8", "v-470.4", "h346.4" ]
+    ],
+    [
+      "esp:D21",
+      "ultrasonic3:ECHO",
+      "gold",
+      [ "h-57.3", "v413.2", "h201.6", "v-326.4", "h154.4" ]
+    ],
+    [
+      "esp:D22",
+      "ultrasonic4:ECHO",
+      "violet",
+      [ "h-47.7", "v374.7", "h182.4", "v-307.2", "h375.2" ]
+    ],
+    [
+      "esp:D23",
+      "ultrasonic5:ECHO",
+      "gray",
+      [ "h-38.1", "v355.1", "h163.2", "v-163.2", "h173.6" ]
+    ],
+    [
+      "esp:D25",
+      "ultrasonic6:ECHO",
+      "white",
+      [ "h19.2", "v96", "h-144", "v316.8", "h144", "v-144", "h394.4" ]
+    ],
+    [ "esp:D26", "ultrasonic7:ECHO", "purple", [ "h28.8", "v115.3", "h-144", "v288", "h316.8" ] ],
+    [ "esp:D27", "ultrasonic8:ECHO", "cyan", [ "h38.4", "v134.7", "h-144", "v288", "h249.6" ] ],
+    [ "servo8:GND", "servo7:GND", "black", [ "h-28.8", "v-153.6" ] ],
+    [ "servo7:GND", "servo4:GND", "black", [ "h-28.8", "v-153.6" ] ],
+    [ "servo4:GND", "servo2:GND", "black", [ "h-28.8", "v-182.4" ] ],
+    [ "servo4:V+", "servo2:V+", "red", [ "h-19.2", "v-172.7" ] ],
+    [ "servo4:V+", "servo7:V+", "red", [ "h-19.2", "v153.7" ] ],
+    [ "servo7:V+", "servo8:V+", "red", [ "h-19.2", "v153.7" ] ],
+    [ "servo1:GND", "servo3:GND", "black", [ "h-28.8", "v172.8" ] ],
+    [ "servo3:GND", "servo5:GND", "black", [ "h-28.8", "v144" ] ],
+    [ "servo3:GND", "servo6:GND", "black", [ "h-28.8", "v297.6" ] ],
+    [ "servo1:V+", "servo3:V+", "red", [ "h-19.2", "v182.5" ] ],
+    [ "servo5:V+", "servo3:V+", "red", [ "h-19.2", "v-143.9" ] ],
+    [ "servo6:V+", "servo5:V+", "red", [ "h-19.2", "v-153.5" ] ],
+    [ "servo6:V+", "servo8:V+", "red", [ "h-19.2", "v96.1", "h240", "v-96.1" ] ],
+    [ "servo6:GND", "servo8:GND", "black", [ "h-28.8", "v96", "h240", "v-96" ] ],
+    [ "esp:D13", "servo1:PWM", "orange", [ "h38.4", "v-191.8", "h499.2", "v115" ] ],
+    [ "esp:D12", "servo2:PWM", "gold", [ "h48", "v-191.3", "h729.6", "v105.4" ] ],
+    [ "esp:D14", "servo3:PWM", "blue", [ "h57.6", "v-192.1", "h470.4", "v268.8" ] ],
+    [ "esp:D2", "servo4:PWM", "violet", [ "h-95.7", "v519.1", "h969.6", "v-432" ] ],
+    [ "esp:D4", "servo5:PWM", "gray", [ "h-105.3", "v518.3", "h739.2", "v-297.6" ] ],
+    [ "esp:RX2", "servo7:PWM", "white", [ "h-114.9", "v518.7", "h979.2", "v-307.2" ] ],
+    [ "esp:TX2", "servo6:PWM", "purple", [ "h-124.5", "v518.5", "h748.8", "v-163.2" ] ],
+    [ "esp:D32", "servo8:PWM", "magenta", [ "h9.6", "v499.3", "h748.8", "v-172.8" ] ]
+  ],
+  "serialMonitor": { "display": "terminal", "newline": "lf" },
+  "dependencies": {}
+}
