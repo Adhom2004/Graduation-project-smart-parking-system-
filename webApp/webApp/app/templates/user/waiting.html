@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 75vh;">
+    <div class="col-md-6 text-center">
+        <div class="card shadow p-5">
+            <h2 class="mb-3">Please wait...</h2>
+            <p class="lead mb-4">We are scanning your vehicle and assigning a slot.</p>
+            
+            <div class="d-flex justify-content-center align-items-center my-4">
+                <div class="spinner-border text-primary" style="width: 4rem; height: 4rem; border-width: 0.3em;" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            
+            <p class="text-muted mt-4">
+                Timeout in <span id="time-left" class="fw-bold fs-5">5</span> seconds...
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    let timeLeft = 5; 
+    const timerSpan = document.getElementById('time-left');
+
+    function checkStatus() {
+        fetch('{{ url_for("user.check_parking_status") }}')
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'active') {
+                    window.location.href = "{{ url_for('user.dashboard') }}";
+                } 
+                else if (data.status === 'none' || data.status === 'cancelled') {
+                    window.location.href = "{{ url_for('user.parking_failed') }}";
+                }
+            })
+            .catch(error => console.error("Error checking status:", error));
+    }
+
+    const statusInterval = setInterval(checkStatus, 1000);
+
+    const countdownInterval = setInterval(() => {
+        timeLeft--;
+        timerSpan.textContent = timeLeft;
+        
+        if (timeLeft <= 0) {
+            clearInterval(statusInterval);
+            clearInterval(countdownInterval);
+            window.location.href = "{{ url_for('user.parking_failed') }}";
+        }
+    }, 1000);
+</script>
+{% endblock %}

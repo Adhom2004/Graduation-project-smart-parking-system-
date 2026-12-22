@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow">
+    <div class="card-body">
+        <h2 class="card-title">Parking History</h2>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Slot</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Cost</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for session in sessions %}
+                    <tr>
+                        <td>{{ session.slot.slot_number }} ({{ session.slot.size|title }})</td>
+                        <td>{{ session.start_time.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                        <td>{{ session.end_time.strftime('%Y-%m-%d %H:%M:%S') if session.end_time else 'Active' }}</td>
+                        <td>${{ "%.2f"|format(session.cost) }}</td>
+                        <td>{{ session.status|title }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

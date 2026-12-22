@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Payment</h2>
+                <p>Session from {{ session.start_time.strftime('%Y-%m-%d %H:%M:%S') }} to {{ session.end_time.strftime('%Y-%m-%d %H:%M:%S') if session.end_time else 'Now' }}</p>
+                <p>Duration: {{ (session.cost / (10 if session.slot.size=='small' else 15))|round(2) }} hours</p>
+                
+                <hr>
+                
+                <h4 class="text-center">Cost: <strong>${{ "%.2f"|format(session.cost) }}</strong></h4>
+                <p class="text-center">Your balance: ${{ "%.2f"|format(current_user.wallet_balance) }}</p>
+                
+                <hr>
+
+                {% if current_user.wallet_balance >= session.cost %}
+                    <form method="POST" onsubmit="document.getElementById('pay-btn').disabled = true; document.getElementById('pay-btn').value = 'Processing...';">
+                        {{ form.hidden_tag() }}
+                        <div class="d-grid">
+                            {{ form.submit(class="btn btn-primary btn-lg", id="pay-btn", value="Pay Now") }}
+                        </div>
+                    </form>
+                {% else %}
+                    <div class="alert alert-danger text-center">
+                        <strong>Insufficient Funds!</strong><br> 
+                        You need <strong>${{ "%.2f"|format(session.cost - current_user.wallet_balance) }}</strong> more to pay for this parking session.
+                    </div>
+                    <div class="d-grid mt-3">
+                        <a href="{{ url_for('user.add_balance') }}" class="btn btn-warning btn-lg">Add Funds to Wallet</a>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

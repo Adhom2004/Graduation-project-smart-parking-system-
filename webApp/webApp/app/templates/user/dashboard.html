@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h2 class="card-title">Dashboard</h2>
+                <p>Welcome, {{ user.name }}!</p>
+                <p>Wallet Balance: ${{ "%.2f"|format(user.wallet_balance) }}</p>
+                <a href="{{ url_for('user.add_balance') }}" class="btn btn-success">Add Funds</a>
+            </div>
+        </div>
+
+        {% if active_session %}
+        <div class="card shadow">
+            <div class="card-body">
+                <h3 class="card-title">Active Parking Session</h3>
+                <p>Slot: {{ active_session.slot.slot_number }} ({{ active_session.slot.size|title }})</p>
+                <p>Started: {{ active_session.start_time.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+                <p>Estimated Cost: ${{ "%.2f"|format(active_session.cost) }}</p>
+                <form method="POST" action="{{ url_for('user.leave_parking') }}">
+                    <button type="submit" class="btn btn-warning">Request to Leave</button>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <div class="card shadow">
+            <div class="card-body">
+                <h3 class="card-title">No Active Parking</h3>
+                <p>Request a parking slot now.</p>
+                <a href="{{ url_for('user.request_parking') }}" class="btn btn-primary">Request Parking</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-body">
+                <h4>Quick Links</h4>
+                <ul class="list-unstyled">
+                    <li><a href="{{ url_for('user.history') }}">Parking History</a></li>
+                    <li><a href="{{ url_for('user.add_balance') }}">Add Balance</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

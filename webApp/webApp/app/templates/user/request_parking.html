@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Request Parking</h2>
+                <form method="POST" onsubmit="document.getElementById('submit-btn').disabled = true; document.getElementById('submit-btn').value = 'Processing...';">
+                    {{ form.hidden_tag() }}
+                    <div class="d-grid">
+                        {{ form.submit(class="btn btn-primary btn-lg", id="submit-btn") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow">
+    <div class="card-body">
+        <h2 class="card-title">All Users</h2>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Admin</th>
+                        <th>Balance</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr data-user-id="{{ user.id }}">
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td class="admin-status">{{ 'Yes' if user.is_admin else 'No' }}</td>
+                        <td>${{ "%.2f"|format(user.wallet_balance) }}</td>
+                        <td>
+                            {% if user.id != current_user.id %}
+                                <button class="btn btn-sm btn-warning toggle-admin">Toggle Admin</button>
+                                <button class="btn btn-sm btn-danger delete-user">Delete</button>
+                            {% else %}
+                                <span class="text-muted">(yourself)</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Same as previous admin.js but with updated endpoints
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.toggle-admin').forEach(btn => {
+            btn.addEventListener('click', async function() {
+                const row = this.closest('tr');
+                const userId = row.dataset.userId;
+                const response = await fetch(`/admin/users/toggle_admin/${userId}`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'}
+                });
+                const data = await response.json();
+                if (data.success) {
+                    const adminCell = row.querySelector('.admin-status');
+                    adminCell.textContent = data.is_admin ? 'Yes' : 'No';
+                } else {
+                    alert(data.error || 'Error toggling admin status');
+                }
+            });
+        });
+
+        document.querySelectorAll('.delete-user').forEach(btn => {
+            btn.addEventListener('click', async function() {
+                if (!confirm('Are you sure?')) return;
+                const row = this.closest('tr');
+                const userId = row.dataset.userId;
+                const response = await fetch(`/admin/users/delete/${userId}`, {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+                if (data.success) {
+                    row.remove();
+                } else {
+                    alert(data.error || 'Error deleting user');
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}
